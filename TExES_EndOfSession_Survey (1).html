@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TExES ESL Supplemental — End of Session Survey</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #4A235B;
+    --purple-light: #6B3A7D;
+    --gold: #F5A623;
+    --gold-light: #FFF8E1;
+    --teal: #028090;
+    --teal-light: #E8F7F9;
+    --navy: #0D2B55;
+    --cream: #F7F4EF;
+    --white: #FFFFFF;
+    --text: #2C2C2C;
+    --text-muted: #7A7A8C;
+    --border: #E2DDD8;
+    --success: #1D6A3A;
+    --success-bg: #EDFAF2;
+    --error-bg: #FDEDEC;
+    --error: #C0392B;
+    --shadow: 0 4px 24px rgba(2,128,144,0.10);
+    --shadow-lg: 0 12px 48px rgba(2,128,144,0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--cream);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  /* ── Header ── */
+  .header {
+    background: var(--teal);
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    display: block;
+    height: 6px;
+    background: var(--gold);
+  }
+  .header-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-badge {
+    background: var(--gold);
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    font-family: "DM Serif Display", serif;
+    color: var(--white);
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .header-text p {
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    margin-top: 3px;
+    font-weight: 300;
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap {
+    background: rgba(255,255,255,0.15);
+    height: 4px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── Layout ── */
+  .main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+    display: grid;
+    grid-template-columns: 1fr 290px;
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 680px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+
+  /* ── Survey card ── */
+  .survey-card {
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .section-header {
+    background: var(--navy);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-header h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .section-header .step-badge {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 20px;
+    margin-left: auto;
+  }
+  .section-body { padding: 24px; border-bottom: 1px solid var(--border); }
+  .section-body:last-child { border-bottom: none; }
+
+  /* ── Questions ── */
+  .q-block { margin-bottom: 28px; }
+  .q-block:last-child { margin-bottom: 0; }
+  .q-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+  }
+  .q-num {
+    background: var(--teal);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-required { color: var(--gold); margin-left: 2px; }
+
+  /* Star rating */
+  .star-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .star-group { display: flex; gap: 4px; }
+  .star {
+    font-size: 28px;
+    cursor: pointer;
+    color: #D8D0C8;
+    transition: color 0.12s, transform 0.1s;
+    line-height: 1;
+    user-select: none;
+  }
+  .star:hover, .star.active { color: var(--gold); }
+  .star:hover { transform: scale(1.15); }
+  .star-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: 10px;
+    font-style: italic;
+    min-width: 80px;
+  }
+
+  /* Scale (1-5 buttons) */
+  .scale-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .scale-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--cream);
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .scale-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-light); }
+  .scale-btn.active { border-color: var(--teal); background: var(--teal); color: var(--white); }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    max-width: 280px;
+  }
+
+  /* Checkbox / Radio grid */
+  .option-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  @media (max-width: 480px) { .option-grid { grid-template-columns: 1fr; } }
+  .option-grid.single-col { grid-template-columns: 1fr; }
+
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 14px;
+    background: var(--cream);
+    user-select: none;
+  }
+  .opt-label:hover { border-color: var(--teal); background: var(--teal-light); }
+  .opt-label input { display: none; }
+  .opt-label.checked {
+    border-color: var(--teal);
+    background: var(--teal-light);
+    color: var(--teal);
+    font-weight: 500;
+  }
+  .opt-check {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .opt-label.checked .opt-check {
+    background: var(--teal);
+    border-color: var(--teal);
+  }
+  .opt-check-radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    background: var(--white);
+  }
+  .opt-label.checked .opt-check-radio {
+    border-color: var(--teal);
+  }
+  .opt-check-radio-inner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .opt-label.checked .opt-check-radio-inner { opacity: 1; }
+
+  /* Textarea */
+  .survey-textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  }
+  .survey-textarea:focus {
+    border-color: var(--teal);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(2,128,144,0.08);
+  }
+
+  /* Text input */
+  .survey-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+  }
+  .survey-input:focus {
+    border-color: var(--teal);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(2,128,144,0.08);
+  }
+  .survey-input::placeholder,
+  .survey-textarea::placeholder { color: var(--text-muted); font-weight: 300; }
+
+  /* Email section */
+  .email-section {
+    background: var(--gold-light);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .email-section h3 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .email-section p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* Submit button */
+  .btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: "DM Sans", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-submit:hover {
+    background: #016E7A;
+    box-shadow: 0 6px 20px rgba(2,128,144,0.30);
+    transform: translateY(-1px);
+  }
+  .btn-submit:active { transform: translateY(0); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* ── Confirmation screen ── */
+  .confirmation {
+    display: none;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 48px 36px;
+    text-align: center;
+    animation: fadeUp 0.5s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+  .conf-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--success-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .confirmation h2 {
+    font-family: "DM Serif Display", serif;
+    font-size: 26px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .confirmation p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 380px;
+    margin: 0 auto 24px;
+    font-weight: 300;
+  }
+  .email-sent-note {
+    background: var(--teal-light);
+    border: 1.5px solid #B2E0E5;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--teal);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 24px;
+    max-width: 380px;
+    text-align: left;
+  }
+  .emailjs-note {
+    background: var(--gold-light);
+    border: 1.5px solid #F5D78E;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: #7A5C00;
+    max-width: 420px;
+    margin: 0 auto 20px;
+    line-height: 1.6;
+    text-align: left;
+  }
+  .emailjs-note strong { color: var(--purple); }
+  .emailjs-setup-steps {
+    text-align: left;
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 16px 20px;
+    max-width: 420px;
+    margin: 0 auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .emailjs-setup-steps strong { color: var(--navy); display: block; margin-bottom: 4px; }
+
+  /* ── Toast ── */
+  .toast {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 14px;
+    animation: slideIn 0.25s ease;
+    line-height: 1.4;
+  }
+  .toast.error { background: var(--error-bg); color: var(--error); border: 1.5px solid #F5C6C0; display: flex; }
+  @keyframes slideIn {
+    from { opacity:0; transform: translateY(-6px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* ── Sidebar ── */
+  .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+  .qr-card { background: var(--white); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; text-align: center; }
+  .qr-header { background: var(--teal); padding: 14px 20px; }
+  .qr-header h3 { font-weight: 700; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); }
+  .qr-body { padding: 20px 16px 16px; }
+  .qr-body img { width: 100%; max-width: 220px; border-radius: 8px; border: 3px solid var(--border); }
+  .qr-url { margin-top: 8px; font-size: 11px; color: var(--text-muted); word-break: break-all; background: var(--cream); padding: 6px 10px; border-radius: 6px; font-family: monospace; }
+  .qr-note { margin-top: 7px; font-size: 11px; color: var(--text-muted); font-style: italic; line-height: 1.5; }
+
+  .setup-card { background: var(--white); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+  .setup-header { background: var(--purple); padding: 14px 20px; }
+  .setup-header h3 { font-weight: 600; font-size: 13px; color: var(--white); letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px; }
+  .setup-body { padding: 16px 18px; font-size: 12.5px; line-height: 1.7; color: var(--text-muted); }
+  .setup-body ol { padding-left: 16px; }
+  .setup-body li { margin-bottom: 6px; }
+  .setup-body a { color: var(--teal); font-weight: 500; text-decoration: none; }
+  .setup-body a:hover { text-decoration: underline; }
+  .setup-body code {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 11px;
+    color: var(--purple);
+    font-family: monospace;
+  }
+
+  .footer { background: var(--teal); border-top: 4px solid var(--gold); padding: 14px 32px; text-align: center; font-size: 12px; color: rgba(255,255,255,0.45); font-weight: 300; }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="header-badge">Exit Survey</div>
+    <div class="header-text">
+      <h1>End of Session Feedback</h1>
+      <p>TExES ESL Supplemental (154) Exam Prep Training &nbsp;·&nbsp; Takes about 3 minutes</p>
+    </div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+</header>
+
+<main class="main">
+  <div>
+
+    <!-- ── SURVEY FORM ── -->
+    <form id="survey-form" novalidate>
+
+      <!-- Section 1: Overall -->
+      <div class="survey-card" style="margin-bottom:20px">
+        <div class="section-header">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+          <h2>Overall Experience</h2>
+          <span class="step-badge">1 of 4</span>
+        </div>
+        <div class="section-body">
+
+          <div class="q-block">
+            <div class="q-label"><span class="q-num">1</span><span>How would you rate today's training overall?<span class="q-required">*</span></span></div>
+            <div class="star-row">
+              <div class="star-group" id="stars-overall">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <span class="star-label" id="star-label-overall"></span>
+            </div>
+            <input type="hidden" id="q-overall" name="overall_rating" />
+          </div>
+
+          <div class="q-block">
+            <div class="q-label"><span class="q-num">2</span><span>How confident do you feel about the TExES ESL exam after today?<span class="q-required">*</span></span></div>
+            <div class="scale-row" id="scale-confidence">
+              <button type="button" class="scale-btn" data-val="1">1</button>
+              <button type="button" class="scale-btn" data-val="2">2</button>
+              <button type="button" class="scale-btn" data-val="3">3</button>
+              <button type="button" class="scale-btn" data-val="4">4</button>
+              <button type="button" class="scale-btn" data-val="5">5</button>
+            </div>
+            <div class="scale-labels"><span>Not at all confident</span><span>Very confident</span></div>
+            <input type="hidden" id="q-confidence" name="confidence" />
+          </div>
+
+          <div class="q-block" style="margin-bottom:0">
+            <div class="q-label"><span class="q-num">3</span><span>How would you rate the trainer's delivery and clarity?<span class="q-required">*</span></span></div>
+            <div class="star-row">
+              <div class="star-group" id="stars-trainer">
+                <span class="star" data-val="1">★</span>
+                <span class="star" data-val="2">★</span>
+                <span class="star" data-val="3">★</span>
+                <span class="star" data-val="4">★</span>
+                <span class="star" data-val="5">★</span>
+              </div>
+              <span class="star-label" id="star-label-trainer"></span>
+            </div>
+            <input type="hidden" id="q-trainer" name="trainer_rating" />
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 2: Content -->
+      <div class="survey-card" style="margin-bottom:20px">
+        <div class="section-header">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" stroke="#fff" stroke-width="2"/></svg>
+          <h2>Content &amp; Materials</h2>
+          <span class="step-badge">2 of 4</span>
+        </div>
+        <div class="section-body">
+
+          <div class="q-block">
+            <div class="q-label"><span class="q-num">4</span><span>Which domains did you find MOST helpful? (Select all that apply)<span class="q-required">*</span></span></div>
+            <div class="option-grid single-col" id="domains-helpful">
+              <label class="opt-label"><input type="checkbox" value="Domain I"><span class="opt-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Domain I — Language Concepts &amp; Acquisition</label>
+              <label class="opt-label"><input type="checkbox" value="Domain II"><span class="opt-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Domain II — ESL Instruction &amp; Assessment</label>
+              <label class="opt-label"><input type="checkbox" value="Domain III"><span class="opt-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Domain III — Foundations, Family &amp; Community</label>
+              <label class="opt-label"><input type="checkbox" value="Practice Questions"><span class="opt-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Practice Questions &amp; Power Round</label>
+              <label class="opt-label"><input type="checkbox" value="Test-Taking Strategies"><span class="opt-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Test-Taking Strategies</label>
+              <label class="opt-label"><input type="checkbox" value="Study Materials"><span class="opt-check"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>Study Guides &amp; Materials</label>
+            </div>
+          </div>
+
+          <div class="q-block" style="margin-bottom:0">
+            <div class="q-label"><span class="q-num">5</span><span>Which topic do you still feel LEAST prepared on?<span class="q-required">*</span></span></div>
+            <div class="option-grid" id="weakest-topic">
+              <label class="opt-label"><input type="radio" name="weakest" value="Language Structure"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Language Structure (Comp 001)</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="Acquisition Theories"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Acquisition Theories (Comp 002)</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="BICS vs CALP"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>BICS vs. CALP</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="SIOP Model"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>SIOP Model</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="Assessment & LPAC"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Assessment &amp; LPAC</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="Legal Foundations"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Legal Foundations</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="ELPS"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>ELPS Proficiency Levels</label>
+              <label class="opt-label"><input type="radio" name="weakest" value="Family & Community"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Family &amp; Community Involvement</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 3: Open Feedback -->
+      <div class="survey-card" style="margin-bottom:20px">
+        <div class="section-header">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          <h2>Open Feedback</h2>
+          <span class="step-badge">3 of 4</span>
+        </div>
+        <div class="section-body">
+
+          <div class="q-block">
+            <div class="q-label"><span class="q-num">6</span><span>What was the most valuable thing you learned today?</span></div>
+            <textarea class="survey-textarea" id="q-valuable" placeholder="e.g. The difference between BICS and CALP finally clicked for me..."></textarea>
+          </div>
+
+          <div class="q-block">
+            <div class="q-label"><span class="q-num">7</span><span>What would you change or add to improve this training?</span></div>
+            <textarea class="survey-textarea" id="q-improve" placeholder="e.g. More time on practice questions, a handout for..."></textarea>
+          </div>
+
+          <div class="q-block" style="margin-bottom:0">
+            <div class="q-label"><span class="q-num">8</span><span>Would you recommend this training to a colleague?<span class="q-required">*</span></span></div>
+            <div class="option-grid" id="recommend">
+              <label class="opt-label"><input type="radio" name="recommend" value="Definitely yes"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Definitely yes</label>
+              <label class="opt-label"><input type="radio" name="recommend" value="Probably yes"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Probably yes</label>
+              <label class="opt-label"><input type="radio" name="recommend" value="Not sure"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Not sure</label>
+              <label class="opt-label"><input type="radio" name="recommend" value="Probably not"><span class="opt-check-radio"><span class="opt-check-radio-inner"></span></span>Probably not</label>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Section 4: Email & Submit -->
+      <div class="survey-card">
+        <div class="section-header">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="#fff" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="#fff" stroke-width="2"/></svg>
+          <h2>Receive Your Study Materials</h2>
+          <span class="step-badge">4 of 4</span>
+        </div>
+        <div class="section-body" style="border-bottom:none">
+
+          <div class="email-section">
+            <h3>
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Auto-Send Study Materials
+            </h3>
+            <p>Enter your email below and the study guide download link will be sent to you automatically once you submit. Powered by EmailJS — free, no account required for participants.</p>
+            <input type="email" class="survey-input" id="q-email" placeholder="your.email@district.edu" autocomplete="email" />
+          </div>
+
+          <div class="q-block" style="margin-bottom:0">
+            <div class="q-label"><span class="q-num">9</span><span>Your name (so we can personalize your confirmation)<span class="q-required">*</span></span></div>
+            <input type="text" class="survey-input" id="q-name" placeholder="First and last name" autocomplete="name" />
+          </div>
+
+          <div class="toast" id="toast" style="margin-top:16px"></div>
+
+          <button type="button" class="btn-submit" id="submit-btn" onclick="submitSurvey()" style="margin-top:20px">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            Submit Survey &amp; Send My Materials
+          </button>
+          <p style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:10px;font-weight:300;">Email is optional — survey still submits without it</p>
+
+        </div>
+      </div>
+    </form>
+
+    <!-- ── CONFIRMATION ── -->
+    <div class="confirmation" id="confirmation">
+      <div class="conf-icon">
+        <svg width="32" height="32" fill="none" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" stroke="#1D6A3A" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </div>
+      <h2>Thank You!</h2>
+      <p id="conf-message">Your feedback has been submitted. We appreciate you taking the time to help us improve this training.</p>
+      <div class="email-sent-note" id="email-sent-note" style="display:none">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke="currentColor" stroke-width="2"/></svg>
+        <span id="email-sent-text">Study materials sent to your inbox!</span>
+      </div>
+      <div class="emailjs-note">
+        <strong>⚙️ Trainer Setup Required for Auto-Email</strong><br>
+        To activate automatic email sending, connect EmailJS (free). See the setup guide in the sidebar →
+      </div>
+      <div class="emailjs-setup-steps">
+        <strong>Quick Setup (5 minutes):</strong>
+        1. Create free account at <a href="https://emailjs.com" target="_blank">emailjs.com</a><br>
+        2. Add an Email Service (Gmail works great)<br>
+        3. Create a Template — use variables: <code>{{to_name}}</code>, <code>{{to_email}}</code>, <code>{{materials_link}}</code><br>
+        4. Copy your <code>Service ID</code>, <code>Template ID</code>, and <code>Public Key</code> into the 3 config lines at the top of this file's &lt;script&gt; tag
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar">
+
+    <div class="qr-card">
+      <div class="qr-header"><h3>📱 Scan to Take Survey</h3></div>
+      <div class="qr-body">
+        <img src="data:image/png;base64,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HtS2i55/YXgWubeCxfyPHM+lSBgENoSeWE8ntVr01g8stV4PattFhIThWcTeCpbzP2I8l+JPEsACJbX9vfcBUBy/dfwVrxlohYQBrqjVorcej/feAdaIf98s4h85nkuRMMAVtVr01uPx3jvAGvHvm0X8I8dzMfMPN8Ulge+sezqsPT09Tfv9fkopTdvtdhqG4ce/exiGabvdTimlab/fT09PT+7HM3d+66NFPEsR/77VjD/xXI6EQeAh29NhTa1wk/V4FAo3KRe6If59o3CTFhKGxg/Y3g5raqWhrcfTqjS0l1K6xL9vlIbWEv6zSgAAkMdLjwAAIIuEAQAAZJEwAACALBIGAACQRcIAAACySBgAAEAWCQMAAMgiYQAAAFkkDAAAIIuEAQAAZJEwAACALBIGAACQRcIAAACySBgAAEAWCQMAAMgiYQAAAFkkDAAAIIuEAQAAZG3/z//+v1uPYdb/9b/+v9ZDAADAnPrzmF8YAABAFgkDAADIImEAAABZJAwAACBr23oAOeovgQAAEAG/MAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABAFgkDAADIImEAAABZJAwAACCLhAEAAGSRMAAAgCwSBgAAkEXCAAAAskgYAABA1v8PqSstn/sdRnIAAAAASUVORK5CYII=" alt="Survey QR Code" />
+        <div class="qr-url">https://bit.ly/texes-survey</div>
+        <p class="qr-note">Replace this URL with your hosted link after uploading the file.</p>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-header">
+        <h3>
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="#fff" stroke-width="2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="#fff" stroke-width="2"/></svg>
+          EmailJS Auto-Send Setup
+        </h3>
+      </div>
+      <div class="setup-body">
+        <ol>
+          <li>Go to <a href="https://emailjs.com" target="_blank">emailjs.com</a> → free account</li>
+          <li>Add Email Service → connect Gmail or Outlook</li>
+          <li>Create Email Template with:<br>
+            <code>{{to_name}}</code> — participant name<br>
+            <code>{{to_email}}</code> — their email<br>
+            <code>{{materials_link}}</code> — your file URL<br>
+            <code>{{session_date}}</code> — today's date
+          </li>
+          <li>Copy your IDs into the script:<br>
+            <code>EMAILJS_PUBLIC_KEY</code><br>
+            <code>EMAILJS_SERVICE_ID</code><br>
+            <code>EMAILJS_TEMPLATE_ID</code>
+          </li>
+          <li>Host this HTML file (Google Drive, GitHub Pages, or any web host)</li>
+          <li>Update the QR code URL to your hosted link</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  TExES ESL Supplemental (154) Exam Prep &nbsp;·&nbsp; End of Session Survey &nbsp;·&nbsp; Responses stored locally — export or connect a backend to save permanently
+</footer>
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // ══════════════════════════════════════════════
+  //  EMAILJS CONFIG — fill these in after setup
+  // ══════════════════════════════════════════════
+  const EMAILJS_PUBLIC_KEY   = "YOUR_PUBLIC_KEY";    // from EmailJS dashboard
+  const EMAILJS_SERVICE_ID   = "YOUR_SERVICE_ID";    // e.g. "service_abc123"
+  const EMAILJS_TEMPLATE_ID  = "YOUR_TEMPLATE_ID";   // e.g. "template_xyz789"
+  const MATERIALS_LINK       = "https://your-link-to-study-guide.com"; // your hosted study guide URL
+
+  // Initialize EmailJS (will silently fail if keys not set)
+  try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch(e) {}
+
+  // ── Star ratings ──
+  const starLabels = ["", "Poor", "Fair", "Good", "Very Good", "Excellent"];
+  function initStars(groupId, hiddenId, labelId) {
+    const group = document.getElementById(groupId);
+    const hidden = document.getElementById(hiddenId);
+    const label = document.getElementById(labelId);
+    group.querySelectorAll(".star").forEach(star => {
+      star.addEventListener("click", () => {
+        const val = parseInt(star.dataset.val);
+        hidden.value = val;
+        label.textContent = starLabels[val];
+        group.querySelectorAll(".star").forEach(s => {
+          s.classList.toggle("active", parseInt(s.dataset.val) <= val);
+        });
+      });
+      star.addEventListener("mouseover", () => {
+        const val = parseInt(star.dataset.val);
+        label.textContent = starLabels[val];
+        group.querySelectorAll(".star").forEach(s => {
+          s.style.color = parseInt(s.dataset.val) <= val ? "var(--gold)" : "#D8D0C8";
+        });
+      });
+      star.addEventListener("mouseout", () => {
+        const cur = parseInt(hidden.value) || 0;
+        label.textContent = cur ? starLabels[cur] : "";
+        group.querySelectorAll(".star").forEach(s => {
+          s.style.color = parseInt(s.dataset.val) <= cur ? "var(--gold)" : "#D8D0C8";
+        });
+      });
+    });
+  }
+  initStars("stars-overall", "q-overall", "star-label-overall");
+  initStars("stars-trainer",  "q-trainer",  "star-label-trainer");
+
+  // ── Scale buttons ──
+  document.querySelectorAll(".scale-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const group = btn.closest(".scale-row");
+      const hidden = document.getElementById("q-" + group.id.replace("scale-", ""));
+      group.querySelectorAll(".scale-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      hidden.value = btn.dataset.val;
+    });
+  });
+
+  // ── Checkbox / radio option labels ──
+  document.querySelectorAll(".opt-label").forEach(label => {
+    const input = label.querySelector("input");
+    input.addEventListener("change", () => {
+      if (input.type === "radio") {
+        document.querySelectorAll(`input[name="${input.name}"]`).forEach(r => {
+          r.closest(".opt-label").classList.remove("checked");
+        });
+      }
+      label.classList.toggle("checked", input.checked);
+    });
+  });
+
+  // ── Progress bar ──
+  function updateProgress() {
+    const fields = [
+      document.getElementById("q-overall").value,
+      document.getElementById("q-confidence").value,
+      document.getElementById("q-trainer").value,
+      [...document.querySelectorAll("#domains-helpful input:checked")].length > 0,
+      document.querySelector('input[name="weakest"]:checked'),
+      document.querySelector('input[name="recommend"]:checked'),
+      document.getElementById("q-name").value.trim(),
+    ];
+    const filled = fields.filter(Boolean).length;
+    document.getElementById("progress-bar").style.width = Math.round((filled / fields.length) * 100) + "%";
+  }
+  document.getElementById("survey-form").addEventListener("change", updateProgress);
+  document.getElementById("survey-form").addEventListener("input", updateProgress);
+
+  // ── Toast ──
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.className = "toast error";
+    t.innerHTML = '<svg width="14" height="14" fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> ' + msg;
+    t.style.display = "flex";
+    setTimeout(() => t.style.display = "none", 4000);
+  }
+
+  // ── Submit ──
+  async function submitSurvey() {
+    const name     = document.getElementById("q-name").value.trim();
+    const email    = document.getElementById("q-email").value.trim();
+    const overall  = document.getElementById("q-overall").value;
+    const conf     = document.getElementById("q-confidence").value;
+    const trainer  = document.getElementById("q-trainer").value;
+    const domains  = [...document.querySelectorAll("#domains-helpful input:checked")].map(i => i.value).join(", ");
+    const weakest  = document.querySelector('input[name="weakest"]:checked')?.value;
+    const recommend = document.querySelector('input[name="recommend"]:checked')?.value;
+
+    if (!name)      { showToast("Please enter your name."); document.getElementById("q-name").focus(); return; }
+    if (!overall)   { showToast("Please rate the overall training (Question 1)."); return; }
+    if (!conf)      { showToast("Please rate your confidence level (Question 2)."); return; }
+    if (!trainer)   { showToast("Please rate the trainer (Question 3)."); return; }
+    if (!domains)   { showToast("Please select at least one helpful domain (Question 4)."); return; }
+    if (!weakest)   { showToast("Please select your weakest topic (Question 5)."); return; }
+    if (!recommend) { showToast("Please answer the recommendation question (Question 8)."); return; }
+
+    const btn = document.getElementById("submit-btn");
+    btn.disabled = true;
+    btn.innerHTML = '<svg width="16" height="16" fill="none" viewBox="0 0 24 24" style="animation:spin 1s linear infinite"><path d="M21 12a9 9 0 1 1-6.219-8.56" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg> Submitting...';
+
+    let emailSent = false;
+    const emailValid = email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const emailjsReady = EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY";
+
+    if (emailValid && emailjsReady) {
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_name:        name,
+          to_email:       email,
+          materials_link: MATERIALS_LINK,
+          session_date:   new Date().toLocaleDateString("en-US", { weekday:"long", year:"numeric", month:"long", day:"numeric" }),
+          overall_rating: overall + "/5",
+          confidence:     conf + "/5",
+          trainer_rating: trainer + "/5",
+          domains_helpful: domains,
+          weakest_topic:  weakest,
+          recommend:      recommend,
+        });
+        emailSent = true;
+      } catch(e) {
+        console.warn("EmailJS error:", e);
+      }
+    }
+
+    // Show confirmation
+    document.getElementById("survey-form").style.display = "none";
+    const conf_div = document.getElementById("confirmation");
+    conf_div.style.display = "block";
+    document.getElementById("progress-bar").style.width = "100%";
+
+    const firstName = name.split(" ")[0];
+    document.getElementById("conf-message").textContent =
+      `Thanks, ${firstName}! Your feedback helps us make this training better for every teacher who takes it.`;
+
+    if (emailSent) {
+      document.getElementById("email-sent-note").style.display = "flex";
+      document.getElementById("email-sent-text").textContent = `Study materials sent to ${email} — check your inbox!`;
+    } else if (emailValid && !emailjsReady) {
+      document.getElementById("email-sent-note").style.display = "flex";
+      document.getElementById("email-sent-note").style.background = "#FFF8E1";
+      document.getElementById("email-sent-note").style.borderColor = "#F5D78E";
+      document.getElementById("email-sent-note").style.color = "#7A5C00";
+      document.getElementById("email-sent-text").textContent = "EmailJS not configured yet — see sidebar setup guide to activate auto-send.";
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+<style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+</body>
+</html>
